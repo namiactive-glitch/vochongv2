@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Outfit", sans-serif;
+  
+  --color-orange-primary: #ff6b00;
+  --color-orange-dark: #e65100;
+  --color-orange-light: #ff9800;
+  --color-bg-black: #0a0a0a;
+  --color-bg-dark: #121212;
+  --color-soft-rose: #ff6b00; /* Map old color to new for compatibility during transition */
+}
+
+@layer base {
+  body {
+    @apply bg-bg-black text-white antialiased font-medium;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-sans font-bold text-orange-primary;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-orange-primary hover:bg-orange-dark text-white font-black py-3 px-8 rounded-full transition-all active:scale-[0.98] shadow-lg shadow-orange-primary/20 flex items-center justify-center gap-2 uppercase tracking-widest text-xs;
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent text-orange-primary font-black py-3 px-8 rounded-full transition-all active:scale-[0.98] flex items-center justify-center gap-2 uppercase tracking-widest text-xs border border-orange-primary/30 hover:bg-orange-primary/10;
+  }
+  
+  .input-field {
+    @apply w-full px-6 py-3.5 bg-bg-dark rounded-2xl focus:ring-2 focus:ring-orange-primary/40 border border-white/10 transition-all text-sm font-bold outline-none text-white placeholder:text-white/30;
+  }
+
+  .luxury-card {
+    @apply bg-bg-dark/60 rounded-[2rem] lg:rounded-[2.5rem] p-5 lg:p-10 backdrop-blur-md shadow-xl border border-white/5;
+  }
+  
+  .luxury-label {
+    @apply text-[11px] font-black text-orange-primary uppercase tracking-[0.2em] mb-2 block;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-orange-primary/30 rounded-full hover:bg-orange-primary/50 transition-colors;
+  }
+}
